@@ -117,6 +117,8 @@ document.querySelector("#post-btn")
         const responseElement = document.querySelector("#post-response");
         const postButton = document.querySelector("#post-btn");
 
+        postButton.disabled = true;
+
         statusElement.textContent = "Sending...";
         statusElement.className = "status loading";
 
@@ -131,6 +133,9 @@ document.querySelector("#post-btn")
             responseElement.classList.add("visible");
             statusElement.textContent = `Post created ID: ${data.id}`;
             statusElement.className = "status success";
+            document.querySelector("#post-title").value = "";
+            document.querySelector("#post-body").value = "";
+            postButton.disabled = false;
 
         } catch (error) {
             statusElement.textContent= `Error: ${error.message}`;
